@@ -1,0 +1,22 @@
+(()=>{"use strict";
+const lang=document.documentElement.lang==="en"?"en":"es", en=lang==="en";
+const cookie=n=>document.cookie.split(";").map(s=>s.trim()).find(s=>s.startsWith(n+"="))?.split("=")[1];
+const set=(n,v,age=15552000)=>{document.cookie=n+"="+v+"; Path=/; Max-Age="+age+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")};
+const getSession=n=>{try{return sessionStorage.getItem(n)}catch{return null}};
+const putSession=(n,v)=>{try{sessionStorage.setItem(n,v)}catch{}};
+const valid=v=>v==="es"||v==="en";
+const params=new URLSearchParams(location.search);
+const target=v=>"/"+(v==="en"?"en.html":"")+"?lang="+v+location.hash;
+const select=v=>{if(!valid(v))return;putSession("cps_lang",v);if(cookie("cps_cookie_choice")==="remember")set("cps_lang",v);location.assign(target(v))};
+const explicit=params.get("lang");const stored=cookie("cps_lang")||getSession("cps_lang");
+const resolve=async()=>{if(valid(explicit)){putSession("cps_lang",explicit);if(cookie("cps_cookie_choice")==="remember")set("cps_lang",explicit);if(explicit!==lang)location.replace(target(explicit));return}if(valid(stored)){if(stored!==lang)location.replace(target(stored));return}if(en)return;let v=(navigator.languages||[navigator.language]).map(x=>String(x).toLowerCase()).find(x=>/^(es|en)(-|$)/.test(x))?.slice(0,2);if(!v){try{const r=await fetch("/api/locale",{cache:"no-store",signal:AbortSignal.timeout(2500)});if(r.ok){const j=await r.json();if(valid(j.language))v=j.language}}catch{}}v=v||"es";putSession("cps_lang",v);if(v!==lang)location.replace(target(v))};
+const sel=document.getElementById("language-select");if(sel){sel.value=lang;sel.addEventListener("change",()=>select(sel.value))}
+const banner=document.getElementById("cookie-banner"),prefs=document.getElementById("cookie-settings");
+const show=()=>{banner.hidden=false;document.getElementById("cookie-remember").focus()};
+const close=()=>{banner.hidden=true};
+document.getElementById("cookie-remember").addEventListener("click",()=>{set("cps_cookie_choice","remember");set("cps_lang",lang);close();});
+document.getElementById("cookie-session").addEventListener("click",()=>{set("cps_lang","",0);set("cps_cookie_choice","session");putSession("cps_lang",lang);close();});
+prefs.addEventListener("click",e=>{e.preventDefault();show()});
+if(!cookie("cps_cookie_choice"))banner.hidden=false;
+resolve();
+})();
