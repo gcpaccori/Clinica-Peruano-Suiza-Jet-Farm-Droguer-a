@@ -1,25 +1,2 @@
-/* CPS design tokens v2.0 — JETFAR Pharma */
-:root {
-  --color-brand: #102B48;
-  --color-on-brand: #FFFFFF;
-  --color-action: #175D94;
-  --color-on-action: #FFFFFF;
-  --color-accent: #0D7282;
-  --color-on-accent: #FFFFFF;
-  --color-background: #F5F8FB;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #E8F1F8;
-  --color-text: #172D40;
-  --color-text-muted: #506477;
-  --color-border: #D2DFEA;
-  --color-focus: #175D94;
-  --color-danger: #B42335;
-  --color-on-danger: #FFFFFF;
-  --color-success: #166534;
-  --color-on-success: #FFFFFF;
-  --color-warning: #92400E;
-  --color-on-warning: #FFFFFF;
-  --radius-control: 6px;
-  --radius-panel: 12px;
-  --space-unit: 4px;
-}
+/* Original institutional palette */
+:root{--color-brand:#102B48;--color-action:#1767A8;--color-accent:#10A6BF;--color-background:#EDF3F8;--color-surface:#fff;--color-text:#182B36;--color-text-muted:#506477;--color-border:#D0DBE2;--color-focus:#102B48;--color-on-brand:#fff;--color-on-action:#fff;--color-on-accent:#102B48;--color-danger:#B91C28;--radius-control:4px;--space-unit:4px;}
