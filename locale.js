@@ -36,3 +36,4 @@ if(!v){try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(
 v=v||"es";write("sessionStorage","cps_language_session",v);if(v!==lang)location.replace(target(v));
 }resolve();
 })();
+;(()=>{const foot=document.querySelector("footer");if(!foot)return;const legal=[...foot.querySelectorAll("h3")].find(x=>/información legal|legal information|^legal$/i.test(x.textContent));if(!legal)return;const en=document.documentElement.lang==="en";const a=document.createElement("a");a.href="libro-reclamaciones.html"+(en?"?lang=en":"");a.textContent=en?"Complaints Book":"Libro de Reclamaciones";a.style.cssText="display:block;width:fit-content;border:1px solid currentColor;border-radius:8px;padding:8px 12px;margin:6px 0;font-weight:700";legal.after(a)})();
