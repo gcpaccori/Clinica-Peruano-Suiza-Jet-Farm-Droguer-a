@@ -3,15 +3,42 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { art } from './art.mjs';
-import { families, products } from './data.mjs';
+import { families, areas, products } from './data.mjs';
+import { photos } from './photos.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+/* Productos con código: datos/productos.csv */
+function readCsv(name) {
+  const text = fs.readFileSync(path.join(root, name), 'utf8').replace(/^\ufeff/, '');
+  const rows = [[]]; let cell = '', quoted = false;
+  const push = () => { rows.at(-1).push(cell.trim()); cell = ''; };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted && c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+    else if (c === '"') quoted = !quoted;
+    else if (quoted) cell += c;
+    else if (c === ',') push();
+    else if (c === '\n') { push(); rows.push([]); }
+    else cell += c;
+  }
+  push();
+  const [head, ...body] = rows.filter(x => x.some(Boolean));
+  return body.map(x => Object.fromEntries(head.map((h, i) => [h, x[i] || ''])));
+}
+const coded = readCsv('datos/productos.csv');
+coded.forEach((c, i) => {
+  if (!/^[\w-]+$/.test(c.codigo)) throw new Error(`productos.csv, fila ${i + 2}: el código falta o tiene caracteres no válidos`);
+  if (coded.findIndex(x => x.codigo === c.codigo) !== i) throw new Error(`productos.csv: el código ${c.codigo} está repetido`);
+  if (!families.some(f => f.id === c.categoria)) throw new Error(`productos.csv: ${c.codigo} tiene una categoría desconocida`);
+});
+const samples = coded.some(c => c.ejemplo === 'si');
+
 let en = false;
 const t = (a, b) => (en ? b : a);
 const n = pair => pair[en ? 1 : 0];
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const codedSpec = () => [t('Código', 'Code'), t('Principio activo', 'Active ingredient'), t('Concentración o medida', 'Strength or size'), t('Presentación', 'Pack'), t('Genérico o marca', 'Generic or brand')];
 const file = id => id === 'index' ? (en ? 'en.html' : 'index.html') : id + (en ? '-en' : '') + '.html';
-const draw = (id, cls = '') => `<svg class="art ${cls}" viewBox="-4 -4 208 200" aria-hidden="true">${art[id]}</svg>`;
 const icon = {
   arrow: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   out: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7M9 7h8v8"/></svg>',
@@ -20,6 +47,9 @@ const icon = {
 };
 const out = (href, label) => `<a class="ext" href="${href}" target="_blank" rel="noopener noreferrer">${label}${icon.out}</a>`;
 
+const area = p => p.a ? n(areas.find(a => a.id === p.a).name) : '';
+const shot = (id, lazy = true) => `<img src="assets/fotos/${id}.webp" width="800" height="600" alt=""${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+
 const photo = 'https://commons.wikimedia.org/wiki/File:Moderner_Hybrid_Operationssaal.jpg';
 
 function layout(id, title, description, body, scripts = '') {
@@ -27,7 +57,7 @@ function layout(id, title, description, body, scripts = '') {
   const nav = [['catalogo', t('Catálogo', 'Catalogue')], ['proveedores', t('Proveedores', 'Suppliers')], ['calidad', t('Calidad sanitaria', 'Health compliance')]];
   const esHref = en ? other() : file(id), enHref = en ? file(id) : other();
   return `<!doctype html>
-<html lang="${t('es', 'en')}">
+<html lang="${t('es', 'en')}" data-tema="turquesa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -45,7 +75,7 @@ function layout(id, title, description, body, scripts = '') {
 <a class="skip" href="#main">${t('Ir al contenido', 'Skip to content')}</a>
 <header class="site-head">
 <div class="wrap head">
-<a class="brand" href="${file('index')}">JETFAR Pharma</a>
+<a class="brand" href="${file('index')}">Jet Farm</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t('Menú', 'Menu')}</button>
 <nav id="nav" aria-label="${t('Navegación principal', 'Main navigation')}">
 ${nav.map(([k, l]) => `<a href="${file(k)}"${k === id ? ' aria-current="page"' : ''}>${l}</a>`).join('\n')}
@@ -67,8 +97,8 @@ ${body}
 <footer>
 <div class="wrap foot">
 <div class="foot-id">
-<strong>JETFAR Pharma</strong>
-<p>JETFAR E.I.R.L.<br>RUC 20616905245<br><span data-config="domicilio">${t('Domicilio por confirmar', 'Address to be confirmed')}</span></p>
+<strong>Jet Farm</strong>
+<p>JETFAR E.I.R.L.<br>RUC 20616905245<br><span data-config="domicilio"></span></p>
 </div>
 <nav aria-label="${t('Sitio', 'Site')}">
 <a href="${file('catalogo')}">${t('Catálogo', 'Catalogue')}</a>
@@ -92,7 +122,7 @@ ${body}
 <div class="cookie-actions"><button id="cookie-reject" type="button">${t('Rechazar opcionales', 'Reject optional')}</button><button id="cookie-accept" type="button">${t('Aceptar', 'Accept')}</button></div>
 </div>
 </aside>
-<script type="application/json" id="catalog">${JSON.stringify(products.map(p => ({ id: p.id, name: n(p.name), family: n(families.find(f => f.id === p.f).name), spec: p.spec.map(n) }))).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="catalog">${JSON.stringify(products.map(p => ({ id: p.id, name: n(p.name), family: n(families.find(f => f.id === p.f).name) + (p.a ? ', ' + area(p) : ''), spec: p.spec.map(n) })).concat(coded.map(c => ({ id: c.codigo, name: c.producto, family: n(families.find(f => f.id === c.categoria).name), spec: codedSpec(), fill: [c.codigo, c.principio_activo, c.concentracion_o_medida, c.presentacion, c.tipo] })))).replace(/</g, '\\u003c')}</script>
 <script src="contacto-config.js"></script>
 <script src="locale.js"></script>
 <script src="assets/sitio.js"></script>
@@ -118,29 +148,29 @@ function home() {
     [t('Entrega', 'Delivery'), t('Importación, recepción y conformidad del establecimiento.', 'Import, receipt and sign-off by the facility.')],
   ];
   const first = products.find(p => p.id === 'ventilador');
-  return layout('index', t('JETFAR Pharma | Importación y abastecimiento biomédico', 'JETFAR Pharma | Biomedical imports and supply'),
+  return layout('index', t('Jet Farm | Importación y abastecimiento biomédico', 'Jet Farm | Biomedical imports and supply'),
     t('Importación y abastecimiento de equipos biomédicos, dispositivos e insumos para clínicas, hospitales y laboratorios del Perú.', 'Import and supply of biomedical equipment, devices and consumables for clinics, hospitals and laboratories in Peru.'), `
 <section class="room">
 <div class="wrap room-grid">
 <div class="room-copy">
 <h1>${t('Importación y abastecimiento biomédico', 'Biomedical imports and supply')}</h1>
-<p>${t('Equipos, dispositivos e insumos para clínicas, hospitales y laboratorios del Perú.', 'Equipment, devices and consumables for clinics, hospitals and laboratories in Peru.')}</p>
-<div class="actions"><a class="btn light" href="${file('catalogo')}">${t('Armar un requerimiento', 'Build a request')}</a><a class="link" href="${file('proveedores')}">${t('Quiero ofrecer productos', 'I want to offer products')}${icon.arrow}</a></div>
+<p>${t('Equipos médicos, medicamentos, vacunas e insumos para clínicas, hospitales y laboratorios del Perú.', 'Medical equipment, medicines, vaccines and supplies for clinics, hospitals and laboratories in Peru.')}</p>
+<div class="actions"><a class="btn" href="${file('catalogo')}">${t('Armar un requerimiento', 'Build a request')}</a><a class="link" href="${file('proveedores')}">${t('Quiero ofrecer productos', 'I want to offer products')}${icon.arrow}</a></div>
 </div>
 <div class="scene">
 <svg viewBox="0 0 1060 530" role="group" aria-label="${t('Sala equipada. Elige un equipo para verlo.', 'Equipped room. Choose a device to see it.')}">${place.map(spot).join('')}</svg>
 <div class="picked" aria-live="polite">
 <div><strong data-pick-name>${n(first.name)}</strong><span data-pick-text>${n(first.text)}</span></div>
-<button type="button" class="btn light add" data-add="ventilador" data-pick-add>${t('Agregar', 'Add')}</button>
+<button type="button" class="btn add" data-add="ventilador" data-pick-add>${t('Agregar', 'Add')}</button>
 </div>
 </div>
 </div>
 </section>
 <section class="band">
 <div class="wrap">
-<div class="title-row"><h2>${t('Qué puedes solicitar', 'What you can request')}</h2><a class="link" href="${file('catalogo')}">${t('Ver los 18 tipos de producto', 'See all 18 product types')}${icon.arrow}</a></div>
+<div class="title-row"><h2>${t('Qué puedes solicitar', 'What you can request')}</h2><a class="link" href="${file('catalogo')}">${t(`Ver los ${products.length} tipos de producto`, `See all ${products.length} product types`)}${icon.arrow}</a></div>
 <div class="families">
-${families.map(f => `<a href="${file('catalogo')}#${f.id}"><span class="tile">${draw(f.art)}</span><strong>${n(f.name)}</strong><span>${products.filter(p => p.f === f.id).map(p => n(p.name)).join(', ')}</span></a>`).join('\n')}
+${families.map(f => `<a href="${file('catalogo')}#${f.id}"><span class="shot">${shot('cat-' + f.id)}</span><strong>${n(f.name)}</strong><span>${n(f.text)}</span></a>`).join('\n')}
 </div>
 </div>
 </section>
@@ -184,17 +214,24 @@ ${[[t('¿Los productos del catálogo están en stock?', 'Are the products in the
 
 /* ---------- Catálogo ---------- */
 function catalogue() {
-  return layout('catalogo', t('Catálogo | JETFAR Pharma', 'Catalogue | JETFAR Pharma'), t('Tipos de equipos biomédicos e insumos que se pueden solicitar, con los datos que conviene definir antes de cotizar.', 'Types of biomedical equipment and supplies you can request, with the details to define before quoting.'), `
+  return layout('catalogo', t('Catálogo | Jet Farm', 'Catalogue | Jet Farm'), t('Tipos de equipos biomédicos e insumos que se pueden solicitar, con los datos que conviene definir antes de cotizar.', 'Types of biomedical equipment and supplies you can request, with the details to define before quoting.'), `
 <section class="page-title wrap"><h1>${t('Catálogo', 'Catalogue')}</h1><p>${t('Agrega lo que necesitas y completa las especificaciones en tu requerimiento. La disponibilidad se confirma al cotizar.', 'Add what you need and complete the specifications in your request. Availability is confirmed when quoting.')}</p></section>
 <section class="wrap shop">
 <div class="shop-bar">
-<label class="search"><span class="sr">${t('Buscar en el catálogo', 'Search the catalogue')}</span><input id="search" type="search" placeholder="${t('Buscar equipo o insumo', 'Search equipment or supplies')}" autocomplete="off"></label>
-<div class="filters" role="group" aria-label="${t('Familia', 'Family')}"><button type="button" data-filter="" aria-pressed="true">${t('Todo', 'All')}</button>${families.map(f => `<button type="button" data-filter="${f.id}" aria-pressed="false">${n(f.name)}</button>`).join('')}</div>
+<label class="search"><span class="sr">${t('Buscar en el catálogo', 'Search the catalogue')}</span><input id="search" type="search" placeholder="${t('Buscar producto o código', 'Search product or code')}" autocomplete="off"></label>
+<div class="filters" role="group" aria-label="${t('Categoría', 'Category')}"><button type="button" data-filter="" aria-pressed="true">${t('Todo', 'All')}</button>${families.map(f => `<button type="button" data-filter="${f.id}" aria-pressed="false">${n(f.name)}</button>`).join('')}</div>
 </div>
+<div class="filters areas" id="areas" role="group" aria-label="${t('Área', 'Department')}" hidden><button type="button" data-area="" aria-pressed="true">${t('Todas las áreas', 'All departments')}</button>${areas.map(a => `<button type="button" data-area="${a.id}" aria-pressed="false">${n(a.name)}</button>`).join('')}</div>
 <p class="sr" id="found" aria-live="polite"></p>
 <div class="products">
-${products.map(p => `<article data-family="${p.f}" id="p-${p.id}"><div class="tile">${draw(p.id)}</div><h2>${n(p.name)}</h2><p>${n(p.text)}</p><h3>${t('Define antes de cotizar', 'Define before quoting')}</h3><ul>${p.spec.map(s => `<li>${n(s)}</li>`).join('')}</ul>${addBtn(p)}</article>`).join('\n')}
+${products.map(p => `<article data-family="${p.f}" data-group="${p.a || ''}" id="p-${p.id}">${shot(p.id)}<h2>${n(p.name)}</h2><p>${n(p.text)}</p><h3>${t('Define antes de cotizar', 'Define before quoting')}</h3><ul>${p.spec.map(s => `<li>${n(s)}</li>`).join('')}</ul>${addBtn(p)}</article>`).join('\n')}
 </div>
+<section class="coded" id="codigos"><h2>${t('Productos con código', 'Coded products')}</h2>
+<p>${t('Cada producto tiene un solo código, para comparar sus cotizaciones con el tiempo.', 'Each product has a single code, so its quotations can be compared over time. Product details are listed in Spanish.')}</p>
+${samples ? `<p class="sample">${t('Datos de ejemplo. Se reemplazarán con la lista real de productos.', 'Sample data. It will be replaced with the actual product list.')}</p>` : ''}
+<div class="table"><table><thead><tr>${codedSpec().slice(0, 4).toSpliced(1, 0, t('Producto', 'Product')).map(h => `<th scope="col">${h}</th>`).join('')}<th scope="col"><span class="sr">${t('Agregar', 'Add')}</span></th></tr></thead><tbody>
+${coded.map(c => `<tr data-family="${c.categoria}" id="p-${c.codigo}"><td>${c.codigo}</td><th scope="row">${esc(c.producto)}</th>${[c.principio_activo, c.concentracion_o_medida, c.presentacion].map((v, i) => `<td data-label="${codedSpec()[i + 1]}"${v ? '' : ' class="na"'}>${esc(v)}</td>`).join('')}<td>${addBtn({ id: c.codigo, name: [c.producto, c.producto] })}</td></tr>`).join('\n')}
+</tbody></table></div></section>
 <div class="none" id="none" hidden><p>${t('No encontramos ese producto en el catálogo. Puedes escribirlo tú mismo en el requerimiento.', 'We could not find that product in the catalogue. You can type it into your request yourself.')}</p><a class="btn" href="${file('requerimiento')}">${t('Escribir otro producto', 'Type another product')}</a></div>
 </section>`);
 }
@@ -205,7 +242,7 @@ const docActions = csv => `<div class="doc-actions"><button type="button" class=
 
 /* ---------- Requerimiento ---------- */
 function request() {
-  return layout('requerimiento', t('Mi requerimiento | JETFAR Pharma', 'My request | JETFAR Pharma'), t('Prepara un requerimiento de equipos biomédicos listo para cotizar.', 'Prepare a biomedical equipment request ready for quotation.'), `
+  return layout('requerimiento', t('Mi requerimiento | Jet Farm', 'My request | Jet Farm'), t('Prepara un requerimiento de equipos biomédicos listo para cotizar.', 'Prepare a biomedical equipment request ready for quotation.'), `
 <section class="page-title wrap"><h1>${t('Mi requerimiento', 'My request')}</h1><p>${t('Completa los datos y obtén un documento listo para cotizar. Todo se procesa en tu navegador.', 'Fill in the details and get a document ready for quotation. Everything is processed in your browser.')}</p></section>
 <section class="wrap desk">
 <form id="request" class="desk-form" novalidate>
@@ -230,43 +267,54 @@ ${select('service', t('Instalación y capacitación', 'Installation and training
 
 /* ---------- Proveedores ---------- */
 function suppliers() {
-  return layout('proveedores', t('Proveedores | JETFAR Pharma', 'Suppliers | JETFAR Pharma'), t('Ficha de oferta para fabricantes y distribuidores de equipos médicos.', 'Offer sheet for medical equipment manufacturers and distributors.'), `
+  return layout('proveedores', t('Proveedores | Jet Farm', 'Suppliers | Jet Farm'), t('Ficha de oferta para fabricantes y distribuidores de equipos médicos.', 'Offer sheet for medical equipment manufacturers and distributors.'), `
 <section class="page-title wrap"><h1>${t('Ofrece tus productos', 'Offer your products')}</h1><p>${t('Para fabricantes y distribuidores. Completa la ficha y marca los documentos que ya tienes. Presentar una oferta no implica aprobación sanitaria ni orden de compra.', 'For manufacturers and distributors. Complete the sheet and tick the documents you already have. Presenting an offer does not imply health approval or a purchase order.')}</p></section>
 <section class="wrap desk">
 <form id="offer" class="desk-form" novalidate>
 <h2>${t('Proveedor', 'Supplier')}</h2>
 <div class="fields">
 ${field('company', t('Empresa', 'Company'), 'maxlength="120" autocomplete="organization"')}
+${field('country', t('País de la empresa', 'Company country'), 'maxlength="60" autocomplete="country-name"')}
+${field('contact', t('Contacto comercial', 'Sales contact'), 'maxlength="100"', t('Correo o teléfono corporativo', 'Corporate email or phone'))}
 ${select('role', t('Tipo de proveedor', 'Supplier type'), [t('Fabricante', 'Manufacturer'), t('Distribuidor', 'Distributor')])}
 </div>
 <h2>${t('Producto', 'Product')}</h2>
 <div class="fields">
-${select('family', t('Familia', 'Family'), families.map(f => [f.id, n(f.name)]))}
+${select('family', t('Categoría', 'Category'), families.map(f => [f.id, n(f.name)]))}
 ${field('product', t('Producto', 'Product'), 'maxlength="100"')}
+${field('code', t('Código del requerimiento', 'Request code'), 'maxlength="40"', t('Si respondes a un producto con código', 'If you are answering a coded product'))}
 ${field('model', t('Marca y modelo', 'Brand and model'), 'maxlength="100"')}
 ${field('origin', t('País de fabricación', 'Country of manufacture'), 'maxlength="60"')}
 ${field('qty', t('Cantidad mínima', 'Minimum quantity'), 'type="number" min="1" max="100000" value="1"')}
+${field('price', t('Precio unitario', 'Unit price'), 'type="number" min="0" step="0.01" inputmode="decimal"')}
+${select('currency', t('Moneda', 'Currency'), ['USD', 'PEN', 'EUR', 'CNY'])}
+${field('valid', t('Oferta válida hasta', 'Offer valid until'), 'type="date"')}
 ${select('term', 'Incoterm', [t('Por definir', 'To be defined'), 'EXW', 'FCA', 'FOB', 'CFR', 'CIF', 'CIP', 'DAP', 'DDP'])}
 ${field('lead', t('Plazo de entrega', 'Lead time'), 'maxlength="60"')}
 ${field('warranty', t('Garantía', 'Warranty'), 'maxlength="60"')}
 </div>
 <fieldset class="checks"><legend>${t('Documentos disponibles', 'Available documents')}</legend>
-<p>${t('La lista cambia según la familia. DIGEMID define los exigibles para cada producto.', 'The list changes by family. DIGEMID determines which are required for each product.')}</p><div id="docs"></div></fieldset>
+<p>${t('La lista cambia según la categoría. DIGEMID define los exigibles para cada producto.', 'The list changes by category. DIGEMID determines which are required for each product.')}</p><div id="docs"></div></fieldset>
 </form>
 <div class="desk-doc"><article class="paper" id="paper" aria-label="${t('Vista del documento', 'Document preview')}"></article>${docActions(false)}</div>
-</section>`);
+</section>
+<section class="wrap measure"><h2>${t('Cómo comparamos las ofertas', 'How we compare offers')}</h2><ul>
+<li><h3>${t('Calidad', 'Quality')}</h3><p>${t('Del producto y de los documentos que lo respaldan.', 'Of the product and the documents behind it.')}</p></li>
+<li><h3>${t('Puntualidad', 'Punctuality')}</h3><p>${t('Entrega en la fecha comprometida en la orden.', 'Delivery on the date agreed in the order.')}</p></li>
+<li><h3>${t('Precio', 'Price')}</h3><p>${t('Se compara con otras ofertas para la misma presentación.', 'Compared with other offers for the same pack size.')}</p></li>
+</ul></section>`);
 }
 
 /* ---------- Calidad ---------- */
 function quality() {
   const pend = t('Por confirmar', 'To be confirmed');
   const rows = [
-    [t('El establecimiento', 'The establishment'), t('Una droguería necesita autorización sanitaria de funcionamiento para importar, almacenar, distribuir y comercializar productos farmacéuticos, dispositivos médicos y productos sanitarios.', 'A drugstore company (droguería) needs a health operating authorisation to import, store, distribute and sell pharmaceuticals, medical devices and health products.'), t('Autorización de JETFAR', 'JETFAR authorisation'), 'autorizacion', out('https://www.gob.pe/805', t('Trámite de autorización', 'Authorisation procedure'))],
-    [t('El almacén', 'The warehouse'), t('El certificado de Buenas Prácticas de Almacenamiento acredita que los productos se conservan con áreas, temperatura y controles adecuados. Se rige por el D.S. 014-2011-SA y la R.M. 132-2015-MINSA.', 'The Good Storage Practices certificate shows that products are kept with suitable areas, temperature and controls. It is governed by D.S. 014-2011-SA and R.M. 132-2015-MINSA.'), t('Certificado BPA de JETFAR', 'JETFAR storage certificate'), 'bpa', out('https://www.digemid.minsa.gob.pe/', 'DIGEMID')],
+    [t('El establecimiento', 'The establishment'), t('Una droguería necesita autorización sanitaria de funcionamiento para importar, almacenar, distribuir y comercializar productos farmacéuticos, dispositivos médicos y productos sanitarios.', 'A drugstore company (droguería) needs a health operating authorisation to import, store, distribute and sell pharmaceuticals, medical devices and health products.'), t('Autorización de Jet Farm', 'Jet Farm authorisation'), 'autorizacion', out('https://www.gob.pe/805', t('Trámite de autorización', 'Authorisation procedure'))],
+    [t('El almacén', 'The warehouse'), t('El certificado de Buenas Prácticas de Almacenamiento acredita que los productos se conservan con áreas, temperatura y controles adecuados. Se rige por el D.S. 014-2011-SA y la R.M. 132-2015-MINSA.', 'The Good Storage Practices certificate shows that products are kept with suitable areas, temperature and controls. It is governed by D.S. 014-2011-SA and R.M. 132-2015-MINSA.'), t('Certificado BPA de Jet Farm', 'Jet Farm storage certificate'), 'bpa', out('https://www.digemid.minsa.gob.pe/', 'DIGEMID')],
     [t('El producto', 'The product'), t('Medicamentos y dispositivos médicos requieren registro sanitario según el D.S. 016-2011-SA y sus modificatorias. Pide siempre el número de registro en la cotización y verifícalo en DIGEMID.', 'Medicines and medical devices require health registration under D.S. 016-2011-SA as amended. Always ask for the registration number in the quotation and verify it with DIGEMID.'), t('Registro sanitario', 'Health registration'), '', out('https://www.digemid.minsa.gob.pe/', 'DIGEMID')],
-    [t('La importación', 'The import'), t('Cada ingreso al país cumple obligaciones tributarias y aduaneras, además de los requisitos sanitarios del producto.', 'Every shipment into the country meets tax and customs obligations, plus the product’s health requirements.'), t('Documentos aduaneros', 'Customs documents'), '', out('https://www.sunat.gob.pe/', 'SUNAT')],
+    [t('La importación', 'The import'), t('Compramos directamente en el extranjero. Cada ingreso al país cumple los requisitos sanitarios que exige DIGEMID y los trámites de aduana, y se registra hasta la recepción.', 'We buy directly abroad. Every shipment into the country meets DIGEMID’s health requirements and customs procedures, and is recorded until receipt.'), t('Documentos aduaneros', 'Customs documents'), '', out('https://www.sunat.gob.pe/', 'SUNAT')],
   ];
-  return layout('calidad', t('Calidad sanitaria | JETFAR Pharma', 'Health compliance | JETFAR Pharma'), t('Autorizaciones, almacenamiento, registro sanitario e importación de productos de salud en el Perú.', 'Authorisations, storage, health registration and import of health products in Peru.'), `
+  return layout('calidad', t('Calidad sanitaria | Jet Farm', 'Health compliance | Jet Farm'), t('Autorizaciones, almacenamiento, registro sanitario e importación de productos de salud en el Perú.', 'Authorisations, storage, health registration and import of health products in Peru.'), `
 <section class="page-title wrap"><h1>${t('Calidad sanitaria', 'Health compliance')}</h1><p>${t('Cuatro controles que todo comprador debería verificar antes de recibir un producto de salud. La Ley 29459 es la norma que los reúne.', 'Four checks every buyer should make before receiving a health product. Law 29459 is the framework behind them.')}</p></section>
 <section class="wrap controls">
 ${rows.map(([h, d, label, key, link]) => `<article><h2>${h}</h2><p>${d}</p><div><span>${label}</span><strong${key ? ` data-config="${key}" class="pending"` : ''}>${key ? pend : t('Se verifica por producto', 'Verified per product')}</strong>${link}</div></article>`).join('\n')}
@@ -280,21 +328,21 @@ ${rows.map(([h, d, label, key, link]) => `<article><h2>${h}</h2><p>${d}</p><div>
 /* ---------- Legal ---------- */
 function legal() {
   const S = (id, h, b) => `<section id="${id}"><h2>${h}</h2>${b}</section>`;
-  return layout('legal', t('Información legal | JETFAR Pharma', 'Legal information | JETFAR Pharma'), t('Privacidad, cookies, términos y créditos.', 'Privacy, cookies, terms and credits.'), `
+  return layout('legal', t('Información legal | Jet Farm', 'Legal information | Jet Farm'), t('Privacidad, cookies, términos y créditos.', 'Privacy, cookies, terms and credits.'), `
 <section class="page-title wrap"><h1>${t('Información legal', 'Legal information')}</h1></section>
 <div class="wrap prose">
 ${S('privacidad', t('Privacidad', 'Privacy'), `<p>${t('El requerimiento y la ficha de proveedor se arman en tu navegador. Este sitio no los recibe ni los almacena. Los productos de tu lista se guardan solo mientras la pestaña está abierta; los datos del establecimiento o de la empresa no se guardan.', 'The request and the supplier sheet are built in your browser. This site neither receives nor stores them. The products on your list are kept only while the tab is open; facility and company details are not saved.')}</p><p>${t('Si se habilita el envío por correo o WhatsApp, el mensaje saldrá desde tu propia aplicación y tú decidirás si enviarlo.', 'If sending by email or WhatsApp is enabled, the message will leave from your own app and you will decide whether to send it.')}</p><p>${t('El proveedor de alojamiento puede recibir información técnica de conexión. Marco de referencia: Ley 29733 y D.S. 016-2024-JUS.', 'The hosting provider may receive technical connection information. Reference framework: Law 29733 and D.S. 016-2024-JUS.')} ${out('https://www.gob.pe/anpd', t('Autoridad Nacional de Protección de Datos Personales', 'National Data Protection Authority'))}</p>`)}
-${S('cookies', 'Cookies', `<p>${t('Usamos una cookie necesaria (cps_consent_v2) que recuerda durante 180 días si aceptaste o rechazaste las cookies opcionales. Hoy no instalamos ninguna opcional. Puedes cambiar tu decisión con «Configurar cookies», al pie de cada página.', 'We use one necessary cookie (cps_consent_v2) that remembers for 180 days whether you accepted or rejected optional cookies. We do not currently set any optional ones. You can change your choice with “Cookie settings” at the foot of every page.')}</p><p>${t('El idioma que eliges se guarda en el navegador. Si no eliges uno, usamos el idioma del navegador y, si hace falta, el país aproximado que informa el alojamiento. No pedimos tu ubicación.', 'The language you choose is saved in the browser. If you do not choose one, we use the browser language and, if needed, the approximate country reported by the host. We do not request your location.')}</p>`)}
+${S('cookies', 'Cookies', `<p>${t('Usamos una cookie necesaria (jetfar_consent_v2) que recuerda durante 180 días si aceptaste o rechazaste las cookies opcionales. Hoy no instalamos ninguna opcional. Puedes cambiar tu decisión con «Configurar cookies», al pie de cada página.', 'We use one necessary cookie (jetfar_consent_v2) that remembers for 180 days whether you accepted or rejected optional cookies. We do not currently set any optional ones. You can change your choice with “Cookie settings” at the foot of every page.')}</p><p>${t('El idioma que eliges se guarda en el navegador. Si no eliges uno, usamos el idioma del navegador y, si hace falta, el país aproximado que informa el alojamiento. No pedimos tu ubicación.', 'The language you choose is saved in the browser. If you do not choose one, we use the browser language and, if needed, the approximate country reported by the host. We do not request your location.')}</p>`)}
 ${S('terminos', t('Términos de uso', 'Terms of use'), `<p>${t('Este sitio informa sobre la actividad de JETFAR E.I.R.L. El catálogo muestra tipos de producto, no existencias ni precios. Los documentos que generas aquí no son una orden de compra, una cotización ni un contrato.', 'This site describes the activity of JETFAR E.I.R.L. The catalogue shows product types, not stock or prices. The documents you generate here are not a purchase order, a quotation or a contract.')}</p><p>${t('La comercialización queda sujeta a la autorización sanitaria y al registro aplicable de cada producto. No se promocionan al público medicamentos sujetos a receta.', 'Sales are subject to health authorisation and to the registration applicable to each product. Prescription medicines are not promoted to the public.')}</p>`)}
 ${S('accesibilidad', t('Accesibilidad', 'Accessibility'), `<p>${t('El sitio se puede usar con teclado, respeta la preferencia de movimiento reducido y se adapta a pantallas pequeñas. No declaramos una certificación de accesibilidad.', 'The site can be used with a keyboard, respects the reduced-motion preference and adapts to small screens. We do not claim an accessibility certification.')}</p>`)}
-${S('creditos', t('Créditos', 'Credits'), `<p>${t('Fotografía de la sala de operaciones', 'Operating room photograph')}: <a href="${photo}">Keeve, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ${t('Se redujo de tamaño. Es referencial y no muestra instalaciones propias. Las ilustraciones de equipos fueron hechas para este sitio y no representan marcas ni modelos. Tipografía DM Sans, con licencia', 'It was resized. It is for reference and does not show our own facilities. The equipment illustrations were made for this site and do not depict brands or models. DM Sans typeface, licensed under the')} <a href="assets/dm-sans-license.txt">SIL OFL</a>.</p>`)}
+${S('creditos', t('Créditos', 'Credits'), `<p>${t('Las fotografías son referenciales y no muestran instalaciones ni productos propios. Se recortaron y redujeron de tamaño. Las ilustraciones de la portada fueron hechas para este sitio. Tipografía DM Sans, con licencia', 'Photographs are for reference and do not show our own facilities or products. They were cropped and resized. The home page illustrations were made for this site. DM Sans typeface, licensed under the')} <a href="assets/dm-sans-license.txt">SIL OFL</a>.</p><ul class="credits"><li>${t('Sala de operaciones', 'Operating room')}: <a href="${photo}">Keeve</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>${products.map(p => { const c = photos[p.id]; return `<li>${n(p.name)}: <a href="${c.page}">${esc(c.by) || t('Autor no indicado', 'Author not stated')}</a>, ${c.url ? `<a href="${c.url}">${c.lic}</a>` : c.lic === 'Public domain' ? t('Dominio público', 'Public domain') : c.lic}</li>`; }).join('')}</ul>`)}
 </div>`);
 }
 
 /* ---------- Libro de Reclamaciones ---------- */
 function book() {
   const row = (...cells) => `<div class="sheet-row">${cells.map(x => `<div><span>${x}</span></div>`).join('')}</div>`;
-  return layout('libro-reclamaciones', t('Libro de Reclamaciones | JETFAR Pharma', 'Complaints Book | JETFAR Pharma'), t('Hoja de Reclamación de JETFAR E.I.R.L.', 'JETFAR E.I.R.L. complaint form.'), `
+  return layout('libro-reclamaciones', t('Libro de Reclamaciones | Jet Farm', 'Complaints Book | Jet Farm'), t('Hoja de Reclamación de JETFAR E.I.R.L.', 'JETFAR E.I.R.L. complaint form.'), `
 <section class="page-title wrap"><h1>${t('Libro de Reclamaciones', 'Complaints Book')}</h1><p class="notice">${t('La recepción por internet aún no está habilitada. Esta es la vista de la hoja: aquí no se registran reclamos.', 'Online submission is not enabled yet. This is a view of the form: complaints are not registered here.')}</p></section>
 <section class="wrap book-grid">
 <article class="paper sheet" aria-label="${t('Vista de la Hoja de Reclamación', 'Complaint form preview')}">

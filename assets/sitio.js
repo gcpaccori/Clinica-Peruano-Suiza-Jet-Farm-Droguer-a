@@ -13,6 +13,13 @@
   const phone = /^\d{9,15}$/.test(raw.whatsapp || '') ? raw.whatsapp : '';
   $$('[data-config]').forEach(n => { const v = raw[n.dataset.config]; if (v) { n.textContent = v; n.classList.remove('pending'); } });
 
+  /* Variantes de color, solo para revisión: ?tema=cielo, ?tema=verde, ?tema=turquesa */
+  try {
+    const q = new URLSearchParams(location.search).get('tema');
+    if (['turquesa', 'cielo', 'verde'].includes(q)) sessionStorage.setItem('jetfar_tema', q);
+    document.documentElement.dataset.tema = sessionStorage.getItem('jetfar_tema') || 'turquesa';
+  } catch {}
+
   /* Menú */
   const menu = $('.menu'), nav = $('#nav');
   const toggle = open => { menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); };
@@ -32,7 +39,7 @@
     $$('[data-count]').forEach(n => { n.textContent = items.length; });
     $$('[data-add]').forEach(b => { const on = items.some(i => i.id === b.dataset.add); b.classList.toggle('on', on); b.textContent = on ? t('Agregado', 'Added') : t('Agregar', 'Add'); if (find(b.dataset.add)) b.setAttribute('aria-label', b.textContent + ': ' + find(b.dataset.add).name); });
   };
-  const add = id => { const p = find(id); items.push({ id, name: '', qty: '1', unit: 0, spec: p ? p.spec.map(() => '') : [''] }); save(); };
+  const add = id => { const p = find(id); items.push({ id, name: '', qty: '1', unit: 0, spec: p ? [...(p.fill || p.spec.map(() => ''))] : [''] }); save(); };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-add]'); if (!b) return;
     if (items.some(i => i.id === b.dataset.add)) location.href = $('.cart').href; else add(b.dataset.add);
@@ -61,15 +68,21 @@
     const cards = $$('[data-family]'), filters = $$('[data-filter]');
     const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     let family = filters.some(b => b.dataset.filter && '#' + b.dataset.filter === location.hash) ? location.hash.slice(1) : '';
+    const areaBox = $('#areas'), areaButtons = $$('[data-area]'); let area = '';
     const apply = () => {
+      if (family !== 'equipos') area = '';
+      areaBox.hidden = family !== 'equipos';
+      areaButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
       const words = plain(search.value).split(/\s+/).filter(Boolean); let seen = 0;
-      cards.forEach(c => { const p = find(c.id.slice(2)); const text = plain(c.textContent + ' ' + p.family); const ok = (!family || c.dataset.family === family) && words.every(w => text.includes(w)); c.hidden = !ok; if (ok) seen++; });
+      cards.forEach(c => { const p = find(c.id.slice(2)); const text = plain(c.textContent + ' ' + p.family); const ok = (!family || c.dataset.family === family) && (!area || c.dataset.group === area) && words.every(w => text.includes(w)); c.hidden = !ok; if (ok) seen++; });
+      $('#codigos').hidden = $$('#codigos tr[data-family]').every(r => r.hidden);
       filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === family)));
       $('#none').hidden = seen > 0;
       $('#found').textContent = seen + ' ' + t('productos', 'products');
     };
     search.addEventListener('input', () => { if (search.value) family = ''; apply(); });
     filters.forEach(b => b.addEventListener('click', () => { family = b.dataset.filter; search.value = ''; history.replaceState(null, '', family ? '#' + family : location.pathname); apply(); }));
+    areaButtons.forEach(b => b.addEventListener('click', () => { area = b.dataset.area; apply(); }));
     addEventListener('hashchange', () => { const h = location.hash.slice(1); if (filters.some(b => b.dataset.filter === h)) { family = h; apply(); } });
     apply();
   }
@@ -84,7 +97,7 @@
   const unitOf = i => +i.qty === 1 ? [t('unidad', 'unit'), t('caja', 'box'), t('set', 'set')][i.unit] : units[i.unit];
   const units = [t('unidades', 'units'), t('cajas', 'boxes'), t('sets', 'sets')];
   const qtyOk = q => /^\d{1,6}$/.test(q) && +q >= 1 && +q <= 100000;
-  const head = title => el('header', {}, el('div', {}, el('strong', { textContent: title }), el('span', { textContent: 'JETFAR Pharma, JETFAR E.I.R.L.' })), el('time', { textContent: today }));
+  const head = title => el('header', {}, el('div', {}, el('strong', { textContent: title }), el('span', { textContent: 'Jet Farm, JETFAR E.I.R.L.' })), el('time', { textContent: today }));
   const table = rows => el('dl', {}, ...rows.map(([k, v]) => el('div', { className: v ? '' : 'todo' }, el('dt', { textContent: k }), el('dd', { textContent: v || blank }))));
   const lines = rows => rows.map(([k, v]) => k + ': ' + (v || blank)).join('\n');
   let text = () => '', render = () => {}, ready = () => '';
@@ -134,7 +147,7 @@
       const rows = [[t('Producto', 'Product'), t('Cantidad', 'Quantity'), t('Unidad', 'Unit'), t('Especificaciones', 'Specifications'), ...org().map(o => o[0]), t('Observaciones', 'Notes')],
         ...items.map(i => [nameOf(i), i.qty, unitOf(i), specOf(i).map((s, x) => s + ': ' + ((i.spec[x] || '').trim() || blank)).join(' | '), ...org().map(o => o[1] || blank), val('notes')])];
       const url = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-      el('a', { href: url, download: t('requerimiento-jetfar.csv', 'jetfar-request.csv') }).click();
+      el('a', { href: url, download: t('requerimiento-jet-farm.csv', 'jet-farm-request.csv') }).click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       status.textContent = t('CSV descargado.', 'CSV downloaded.');
     });
@@ -143,10 +156,10 @@
     const device = [t('Ficha técnica del fabricante', 'Manufacturer’s data sheet'), t('Certificado de libre comercialización', 'Certificate of free sale'), t('Certificado ISO 13485 o de buenas prácticas de manufactura', 'ISO 13485 or good manufacturing practice certificate'), t('Manual de uso en español', 'User manual in Spanish'), t('Carta de autorización del fabricante', 'Manufacturer’s authorisation letter'), t('Registro sanitario peruano, si ya existe', 'Peruvian health registration, if one exists'), t('Plan de repuestos y servicio técnico', 'Spare parts and technical service plan')];
     const pharma = [t('Ficha técnica del producto', 'Product data sheet'), t('Certificado de producto farmacéutico o de libre comercialización', 'Certificate of pharmaceutical product or free sale'), t('Certificado de buenas prácticas de manufactura', 'Good manufacturing practice certificate'), t('Certificado de análisis por lote', 'Certificate of analysis by batch'), t('Estudios de estabilidad', 'Stability studies'), t('Condiciones de almacenamiento y transporte', 'Storage and transport conditions'), t('Registro sanitario peruano, si ya existe', 'Peruvian health registration, if one exists')];
     const have = new Set();
-    const docs = () => $('#family').value === 'farmaceutico' ? pharma : device;
+    const docs = () => ['medicamentos', 'vacunas'].includes($('#family').value) ? pharma : device;
     const drawDocs = () => $('#docs').replaceChildren(...docs().map(d => { const c = el('input', { type: 'checkbox', checked: have.has(d) }); c.addEventListener('change', () => { c.checked ? have.add(d) : have.delete(d); render(); }); return el('label', {}, c, el('span', { textContent: d })); }));
-    const supplier = () => [[t('Empresa', 'Company'), val('company')], [t('Tipo', 'Type'), val('role')]];
-    const product = () => [[t('Familia', 'Family'), $('#family').selectedOptions[0].textContent], [t('Producto', 'Product'), val('product')], [t('Marca y modelo', 'Brand and model'), val('model')], [t('País de fabricación', 'Country of manufacture'), val('origin')], [t('Cantidad mínima', 'Minimum quantity'), qtyOk(val('qty')) ? val('qty') : ''], ['Incoterm', val('term')], [t('Plazo de entrega', 'Lead time'), val('lead')], [t('Garantía', 'Warranty'), val('warranty')]];
+    const supplier = () => [[t('Empresa', 'Company'), val('company')], [t('Tipo', 'Type'), val('role')], [t('País', 'Country'), val('country')], [t('Contacto', 'Contact'), val('contact')]];
+    const product = () => [[t('Categoría', 'Category'), $('#family').selectedOptions[0].textContent], [t('Producto', 'Product'), val('product')], [t('Código del requerimiento', 'Request code'), val('code')], [t('Marca y modelo', 'Brand and model'), val('model')], [t('País de fabricación', 'Country of manufacture'), val('origin')], [t('Cantidad mínima', 'Minimum quantity'), qtyOk(val('qty')) ? val('qty') : ''], [t('Precio unitario', 'Unit price'), +val('price') > 0 ? val('currency') + ' ' + Number(val('price')).toLocaleString('es-PE', { minimumFractionDigits: 2 }) : ''], [t('Válida hasta', 'Valid until'), val('valid').split('-').reverse().join('/')], ['Incoterm', val('term')], [t('Plazo de entrega', 'Lead time'), val('lead')], [t('Garantía', 'Warranty'), val('warranty')]];
     render = () => {
       const all = docs(), ok = all.filter(d => have.has(d));
       paper.replaceChildren(head(t('Ficha de oferta', 'Offer sheet')), table(supplier()), el('h3', { textContent: t('Producto', 'Product') }), table(product()),

@@ -1,2 +1,4 @@
-/* Original institutional palette */
-:root{--color-brand:#102B48;--color-action:#1767A8;--color-accent:#10A6BF;--color-background:#EDF3F8;--color-surface:#fff;--color-text:#182B36;--color-text-muted:#506477;--color-border:#D0DBE2;--color-focus:#102B48;--color-on-brand:#fff;--color-on-action:#fff;--color-on-accent:#102B48;--color-danger:#B91C28;--color-tile:#C3D7E5;--radius-control:4px;--space-unit:4px;}
+/* Paleta clara y alegre pedida por Gerencia. Variantes para revisar con ?tema=cielo o ?tema=verde */
+:root{--color-brand:#0C3F4D;--color-action:#00788A;--color-accent:#FFB531;--color-background:#F1FAF9;--color-surface:#fff;--color-text:#17343C;--color-text-muted:#4A666E;--color-border:#CBE3E2;--color-danger:#B91C28;--color-tile:#C9ECE8;--color-wall:#8FDDD6;--color-floor:#FFC657;--color-skirt:#fff}
+[data-tema=cielo]{--color-brand:#12325E;--color-action:#1C62C4;--color-accent:#FF8A5C;--color-background:#F2F7FE;--color-text:#1A2E4A;--color-text-muted:#4C617D;--color-border:#CFDFF3;--color-tile:#D3E5FC;--color-wall:#A5D0FB;--color-floor:#FFA57E}
+[data-tema=verde]{--color-brand:#17432F;--color-action:#1A7A4B;--color-accent:#FF9E80;--color-background:#F3FAF3;--color-text:#1D3A2C;--color-text-muted:#4F6A5B;--color-border:#CFE5D3;--color-tile:#D2EFD5;--color-wall:#A3E0AE;--color-floor:#F9D65C}
