@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Prepare a biomedical equipment request ready for quotation.">
+<title>My request | JETFAR Pharma</title>
+<link rel="alternate" hreflang="es" href="requerimiento.html">
+<link rel="alternate" hreflang="en" href="requerimiento-en.html">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/dm-sans.woff2" crossorigin>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="assets/sitio.css">
+</head>
+<body data-page="requerimiento">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap head">
+<a class="brand" href="en.html">JETFAR Pharma</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main navigation">
+<a href="catalogo-en.html">Catalogue</a>
+<a href="proveedores-en.html">Suppliers</a>
+<a href="calidad-en.html">Health compliance</a>
+<a href="en.html#empresa">Company</a>
+</nav>
+<details id="language-menu" class="language-menu">
+<summary aria-label="Language: English"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>EN</span><svg class="i small" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="language-options">
+<a href="requerimiento.html" data-language="es" lang="es" hreflang="es">Español</a>
+<a href="requerimiento-en.html" data-language="en" lang="en" hreflang="en" aria-current="true">English</a>
+</div>
+</details>
+<a class="cart" href="requerimiento-en.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v17h12V4h-3M9 3h6v4H9zM9 12h6M9 16h4"/></svg>My request <span class="count" data-count aria-live="polite">0</span></a>
+</div>
+</header>
+<main id="main">
+
+<section class="page-title wrap"><h1>My request</h1><p>Fill in the details and get a document ready for quotation. Everything is processed in your browser.</p></section>
+<section class="wrap desk">
+<form id="request" class="desk-form" novalidate>
+<h2>Products</h2>
+<div id="items"></div>
+<div class="empty" id="empty"><p>Your list is empty. Add a product here or choose one in the <a href="catalogo-en.html">catalogue</a>.</p></div>
+<div class="adder"><label class="f"><span>Add product</span><select id="pick"><optgroup label="Diagnostic imaging"><option value="ecografo">Ultrasound system</option><option value="rayosx">X-ray system</option><option value="arco">C-arm</option></optgroup><optgroup label="Critical care"><option value="monitor">Multiparameter monitor</option><option value="ventilador">Mechanical ventilator</option><option value="jeringa">Syringe infusion pump</option></optgroup><optgroup label="Operating theatre"><option value="lampara">Surgical light</option><option value="mesa">Operating table</option><option value="anestesia">Anaesthesia machine</option></optgroup><optgroup label="Laboratory"><option value="analizador">Chemistry analyser</option><option value="centrifuga">Centrifuge</option><option value="microscopio">Microscope</option></optgroup><optgroup label="Hospital equipment"><option value="cama">Hospital bed</option><option value="coche">Crash cart</option><option value="autoclave">Autoclave</option></optgroup><optgroup label="Pharmaceutical products"><option value="medicamentos">Medicines for institutional pharmacy</option><option value="insumos">Medical supplies</option><option value="frio">Cold storage</option></optgroup><option value="otro">Other product</option></select></label><button type="button" class="btn ghost" id="pick-add">Add</button></div>
+<h2>Facility</h2>
+<div class="fields">
+<label class="f"><span>Facility name</span><input id="org" name="org" maxlength="120" autocomplete="organization"></label>
+<label class="f"><span>RUC</span><input id="ruc" name="ruc" maxlength="11" inputmode="numeric"><small>11 digits</small></label>
+<label class="f"><span>Department</span><input id="area" name="area" maxlength="80"></label>
+<label class="f"><span>Delivery city</span><input id="city" name="city" maxlength="80"></label>
+<label class="f"><span>Expected lead time</span><select id="when" name="when"><option>To be defined</option><option>Under 30 days</option><option>1 to 3 months</option><option>Over 3 months</option></select></label>
+<label class="f"><span>Installation and training</span><select id="service" name="service"><option>To be defined</option><option>Yes, include</option><option>Not required</option></select></label>
+</div>
+<label class="f"><span>Notes</span><textarea id="notes" name="notes" rows="3" maxlength="600"></textarea></label>
+</form>
+<div class="desk-doc"><article class="paper" id="paper" aria-label="Document preview"></article><div class="doc-actions"><button type="button" class="btn" data-print>Print or save as PDF</button><button type="button" class="btn ghost" data-csv>Download CSV</button><button type="button" class="btn ghost" data-copy>Copy text</button><span data-send></span></div><p class="status" id="status" role="status"></p></div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div class="foot-id">
+<strong>JETFAR Pharma</strong>
+<p>JETFAR E.I.R.L.<br>RUC 20616905245<br><span data-config="domicilio">Address to be confirmed</span></p>
+</div>
+<nav aria-label="Site">
+<a href="catalogo-en.html">Catalogue</a>
+<a href="requerimiento-en.html">My request</a>
+<a href="proveedores-en.html">Suppliers</a>
+<a href="calidad-en.html">Health compliance</a>
+</nav>
+<nav aria-label="Legal">
+<a href="legal-en.html#privacidad">Privacy</a>
+<a href="legal-en.html#terminos">Terms of use</a>
+<a href="legal-en.html#creditos">Credits</a>
+<button type="button" id="cookie-settings">Cookie settings</button>
+</nav>
+<a class="book" href="libro-reclamaciones-en.html"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 8C18 3 10 3 4 5v28c6-2 14-2 20 3 6-5 14-5 20-3V5c-6-2-14-2-20 3zM24 8v28"/></svg><span>Complaints Book</span></a>
+</div>
+<div class="wrap base">© 2026 JETFAR E.I.R.L.</div>
+</footer>
+<aside id="cookie-banner" class="cookie-banner" aria-label="Cookies" hidden>
+<div class="wrap">
+<p>We use one necessary cookie to remember this choice. We do not currently set optional cookies. <a href="legal-en.html#cookies">Cookie policy</a></p>
+<div class="cookie-actions"><button id="cookie-reject" type="button">Reject optional</button><button id="cookie-accept" type="button">Accept</button></div>
+</div>
+</aside>
+<script type="application/json" id="catalog">[{"id":"ecografo","name":"Ultrasound system","family":"Diagnostic imaging","spec":["Clinical use","Transducers","Portable or cart-based"]},{"id":"rayosx","name":"X-ray system","family":"Diagnostic imaging","spec":["Fixed or mobile","Power (kW)","Digital detector or CR"]},{"id":"arco","name":"C-arm","family":"Diagnostic imaging","spec":["Type of surgery","Detector size","Compatible table"]},{"id":"monitor","name":"Multiparameter monitor","family":"Critical care","spec":["Parameters","Patient type","Mounting"]},{"id":"ventilador","name":"Mechanical ventilator","family":"Critical care","spec":["Patient type","Ventilation modes","Gas supply"]},{"id":"jeringa","name":"Syringe infusion pump","family":"Critical care","spec":["Number of channels","Compatible syringes","Battery life"]},{"id":"lampara","name":"Surgical light","family":"Operating theatre","spec":["Mounting type","One or two heads","Ceiling height"]},{"id":"mesa","name":"Operating table","family":"Operating theatre","spec":["Specialty","Mechanical or electric","Maximum load"]},{"id":"anestesia","name":"Anaesthesia machine","family":"Operating theatre","spec":["Anaesthetic agents","Patient type","Monitoring included"]},{"id":"analizador","name":"Chemistry analyser","family":"Laboratory","spec":["Tests per hour","Required tests","Open or closed reagents"]},{"id":"centrifuga","name":"Centrifuge","family":"Laboratory","spec":["Number and type of tubes","Maximum speed","Refrigeration"]},{"id":"microscopio","name":"Microscope","family":"Laboratory","spec":["Application","Objectives","Digital camera"]},{"id":"cama","name":"Hospital bed","family":"Hospital equipment","spec":["Area of use","Manual or electric","Mattress and side rails"]},{"id":"coche","name":"Crash cart","family":"Hospital equipment","spec":["Number of drawers","Defibrillator included","Accessories"]},{"id":"autoclave","name":"Autoclave","family":"Hospital equipment","spec":["Capacity (litres)","Cycle class","Power supply"]},{"id":"medicamentos","name":"Medicines for institutional pharmacy","family":"Pharmaceutical products","spec":["Active ingredient (INN)","Strength and dosage form","Pack size"]},{"id":"insumos","name":"Medical supplies","family":"Pharmaceutical products","spec":["Type of supply","Sizes","Sterile or non-sterile"]},{"id":"frio","name":"Cold storage","family":"Pharmaceutical products","spec":["Temperature range","Usable volume","Temperature logging"]}]</script>
+<script src="contacto-config.js"></script>
+<script src="locale.js"></script>
+<script src="assets/sitio.js"></script>
+</body>
+</html>
