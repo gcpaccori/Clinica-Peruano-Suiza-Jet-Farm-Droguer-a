@@ -20,13 +20,6 @@
   nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); } });
 
-  /* Imágenes externas: segundo origen y, si también falla, se retira la figura */
-  $$('img[data-fallback]').forEach(img => {
-    const fail = () => { if (img.dataset.fallback) { img.src = img.dataset.fallback; img.dataset.fallback = ''; } else img.closest('figure').hidden = true; };
-    img.addEventListener('error', fail);
-    if (img.complete && img.src && !img.naturalWidth && img.loading !== 'lazy') fail();
-  });
-
   /* Lista: solo productos, y solo mientras la pestaña está abierta */
   const KEY = 'jetfar_items_v1';
   let items = [];
