@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" data-tema="turquesa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Prepara un requerimiento de equipos biomédicos listo para cotizar.">
+<title>Mi requerimiento | Jet Farm</title>
+<link rel="alternate" hreflang="es" href="requerimiento.html">
+<link rel="alternate" hreflang="en" href="requerimiento-en.html">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/dm-sans.woff2" crossorigin>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="assets/sitio.css">
+</head>
+<body data-page="requerimiento">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head">
+<div class="wrap head">
+<a class="brand" href="index.html">Jet Farm</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav id="nav" aria-label="Navegación principal">
+<a href="catalogo.html">Catálogo</a>
+<a href="proveedores.html">Proveedores</a>
+<a href="calidad.html">Calidad sanitaria</a>
+<a href="index.html#empresa">Empresa</a>
+</nav>
+<details id="language-menu" class="language-menu">
+<summary aria-label="Idioma: Español"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>ES</span><svg class="i small" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="language-options">
+<a href="requerimiento.html" data-language="es" lang="es" hreflang="es" aria-current="true">Español</a>
+<a href="requerimiento-en.html" data-language="en" lang="en" hreflang="en">English</a>
+</div>
+</details>
+<a class="cart" href="requerimiento.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v17h12V4h-3M9 3h6v4H9zM9 12h6M9 16h4"/></svg>Mi requerimiento <span class="count" data-count aria-live="polite">0</span></a>
+</div>
+</header>
+<main id="main">
+
+<section class="page-title wrap"><h1>Mi requerimiento</h1><p>Completa los datos y obtén un documento listo para cotizar. Todo se procesa en tu navegador.</p></section>
+<section class="wrap desk">
+<form id="request" class="desk-form" novalidate>
+<h2>Productos</h2>
+<div id="items"></div>
+<div class="empty" id="empty"><p>Tu lista está vacía. Agrega un producto aquí o elígelo en el <a href="catalogo.html">catálogo</a>.</p></div>
+<div class="adder"><label class="f"><span>Agregar producto</span><select id="pick"><optgroup label="Equipos médicos"><option value="ecografo">Ecógrafo</option><option value="rayosx">Equipo de rayos X</option><option value="arco">Arco en C</option><option value="monitor">Monitor multiparámetro</option><option value="ventilador">Ventilador mecánico</option><option value="jeringa">Bomba de infusión de jeringa</option><option value="lampara">Lámpara quirúrgica</option><option value="mesa">Mesa quirúrgica</option><option value="anestesia">Máquina de anestesia</option><option value="analizador">Analizador de bioquímica</option><option value="centrifuga">Centrífuga</option><option value="microscopio">Microscopio</option><option value="cama">Cama hospitalaria</option><option value="coche">Coche de paro</option><option value="autoclave">Esterilizador</option></optgroup><optgroup label="Medicamentos"><option value="orales">Medicamentos orales</option><option value="inyectables">Medicamentos inyectables</option><option value="sueros">Soluciones y sueros</option></optgroup><optgroup label="Vacunas y cadena de frío"><option value="vacunas">Vacunas</option><option value="frio">Refrigeradora para vacunas</option><option value="termo">Caja térmica de transporte</option></optgroup><optgroup label="Insumos y material quirúrgico"><option value="descartables">Material descartable</option><option value="osteosintesis">Material de osteosíntesis</option><option value="instrumental">Instrumental quirúrgico</option><option value="limpieza">Limpieza y desinfección</option></optgroup><option value="otro">Otro producto</option></select></label><button type="button" class="btn ghost" id="pick-add">Agregar</button></div>
+<h2>Establecimiento</h2>
+<div class="fields">
+<label class="f"><span>Nombre del establecimiento</span><input id="org" name="org" maxlength="120" autocomplete="organization"></label>
+<label class="f"><span>RUC</span><input id="ruc" name="ruc" maxlength="11" inputmode="numeric"><small>11 dígitos</small></label>
+<label class="f"><span>Área o servicio</span><input id="area" name="area" maxlength="80"></label>
+<label class="f"><span>Ciudad de entrega</span><input id="city" name="city" maxlength="80"></label>
+<label class="f"><span>Plazo esperado</span><select id="when" name="when"><option>Por definir</option><option>Menos de 30 días</option><option>1 a 3 meses</option><option>Más de 3 meses</option></select></label>
+<label class="f"><span>Instalación y capacitación</span><select id="service" name="service"><option>Por definir</option><option>Sí, incluir</option><option>No se requiere</option></select></label>
+</div>
+<label class="f"><span>Observaciones</span><textarea id="notes" name="notes" rows="3" maxlength="600"></textarea></label>
+</form>
+<div class="desk-doc"><article class="paper" id="paper" aria-label="Vista del documento"></article><div class="doc-actions"><button type="button" class="btn" data-print>Imprimir o guardar PDF</button><button type="button" class="btn ghost" data-csv>Descargar CSV</button><button type="button" class="btn ghost" data-copy>Copiar texto</button><span data-send></span></div><p class="status" id="status" role="status"></p></div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div class="foot-id">
+<strong>Jet Farm</strong>
+<p>JETFAR E.I.R.L.<br>RUC 20616905245<br><span data-config="domicilio"></span></p>
+</div>
+<nav aria-label="Sitio">
+<a href="catalogo.html">Catálogo</a>
+<a href="requerimiento.html">Mi requerimiento</a>
+<a href="proveedores.html">Proveedores</a>
+<a href="calidad.html">Calidad sanitaria</a>
+</nav>
+<nav aria-label="Legal">
+<a href="legal.html#privacidad">Privacidad</a>
+<a href="legal.html#terminos">Términos de uso</a>
+<a href="legal.html#creditos">Créditos</a>
+<button type="button" id="cookie-settings">Configurar cookies</button>
+</nav>
+<a class="book" href="libro-reclamaciones.html"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 8C18 3 10 3 4 5v28c6-2 14-2 20 3 6-5 14-5 20-3V5c-6-2-14-2-20 3zM24 8v28"/></svg><span>Libro de Reclamaciones</span></a>
+</div>
+<div class="wrap base">© 2026 JETFAR E.I.R.L.</div>
+</footer>
+<aside id="cookie-banner" class="cookie-banner" aria-label="Cookies" hidden>
+<div class="wrap">
+<p>Usamos una cookie necesaria para recordar esta decisión. Hoy no instalamos cookies opcionales. <a href="legal.html#cookies">Política de cookies</a></p>
+<div class="cookie-actions"><button id="cookie-reject" type="button">Rechazar opcionales</button><button id="cookie-accept" type="button">Aceptar</button></div>
+</div>
+</aside>
+<script type="application/json" id="catalog">[{"id":"ecografo","name":"Ecógrafo","family":"Equipos médicos, Imágenes","spec":["Uso clínico","Transductores","Portátil o rodable"]},{"id":"rayosx","name":"Equipo de rayos X","family":"Equipos médicos, Imágenes","spec":["Fijo o móvil","Potencia (kW)","Detector digital o CR"]},{"id":"arco","name":"Arco en C","family":"Equipos médicos, Imágenes","spec":["Tipo de cirugía","Tamaño del detector","Mesa compatible"]},{"id":"monitor","name":"Monitor multiparámetro","family":"Equipos médicos, Cuidados críticos","spec":["Parámetros","Tipo de paciente","Montaje"]},{"id":"ventilador","name":"Ventilador mecánico","family":"Equipos médicos, Cuidados críticos","spec":["Tipo de paciente","Modos ventilatorios","Suministro de gases"]},{"id":"jeringa","name":"Bomba de infusión de jeringa","family":"Equipos médicos, Cuidados críticos","spec":["Número de canales","Jeringas compatibles","Autonomía de batería"]},{"id":"lampara","name":"Lámpara quirúrgica","family":"Equipos médicos, Quirófano","spec":["Tipo de montaje","Una o dos cúpulas","Altura del techo"]},{"id":"mesa","name":"Mesa quirúrgica","family":"Equipos médicos, Quirófano","spec":["Especialidad","Mecánica o eléctrica","Carga máxima"]},{"id":"anestesia","name":"Máquina de anestesia","family":"Equipos médicos, Quirófano","spec":["Agentes anestésicos","Tipo de paciente","Monitoreo incluido"]},{"id":"analizador","name":"Analizador de bioquímica","family":"Equipos médicos, Laboratorio","spec":["Pruebas por hora","Pruebas requeridas","Reactivos abiertos o cerrados"]},{"id":"centrifuga","name":"Centrífuga","family":"Equipos médicos, Laboratorio","spec":["Número y tipo de tubos","Velocidad máxima","Refrigeración"]},{"id":"microscopio","name":"Microscopio","family":"Equipos médicos, Laboratorio","spec":["Aplicación","Objetivos","Cámara digital"]},{"id":"cama","name":"Cama hospitalaria","family":"Equipos médicos, Hospitalización","spec":["Área de uso","Manual o eléctrica","Colchón y barandas"]},{"id":"coche","name":"Coche de paro","family":"Equipos médicos, Hospitalización","spec":["Número de cajones","Desfibrilador incluido","Accesorios"]},{"id":"autoclave","name":"Esterilizador","family":"Equipos médicos, Hospitalización","spec":["Capacidad (litros)","Clase de ciclo","Suministro eléctrico"]},{"id":"orales","name":"Medicamentos orales","family":"Medicamentos","spec":["Principio activo (DCI)","Concentración y forma","Genérico o marca"]},{"id":"inyectables","name":"Medicamentos inyectables","family":"Medicamentos","spec":["Principio activo (DCI)","Concentración y volumen","Genérico o marca"]},{"id":"sueros","name":"Soluciones y sueros","family":"Medicamentos","spec":["Tipo de solución","Volumen","Bolsa o frasco"]},{"id":"vacunas","name":"Vacunas","family":"Vacunas y cadena de frío","spec":["Vacuna requerida","Dosis por vial","Vencimiento mínimo"]},{"id":"frio","name":"Refrigeradora para vacunas","family":"Vacunas y cadena de frío","spec":["Rango de temperatura","Volumen útil","Registro de temperatura"]},{"id":"termo","name":"Caja térmica de transporte","family":"Vacunas y cadena de frío","spec":["Capacidad","Horas de autonomía","Control de temperatura"]},{"id":"descartables","name":"Material descartable","family":"Insumos y material quirúrgico","spec":["Tipo de insumo","Medidas","Estéril o no estéril"]},{"id":"osteosintesis","name":"Material de osteosíntesis","family":"Insumos y material quirúrgico","spec":["Zona anatómica","Medidas de placa y tornillos","Titanio o acero"]},{"id":"instrumental","name":"Instrumental quirúrgico","family":"Insumos y material quirúrgico","spec":["Especialidad","Piezas del set","Reutilizable o descartable"]},{"id":"limpieza","name":"Limpieza y desinfección","family":"Insumos y material quirúrgico","spec":["Área de uso","Principio activo","Presentación"]},{"id":"EJ-MED-001","name":"Paracetamol tableta","family":"Medicamentos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-MED-001","Paracetamol","500 mg","Caja x 100 tabletas","Genérico"]},{"id":"EJ-MED-002","name":"Ibuprofeno tableta","family":"Medicamentos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-MED-002","Ibuprofeno","400 mg","Caja x 100 tabletas","Genérico"]},{"id":"EJ-MED-003","name":"Amoxicilina cápsula","family":"Medicamentos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-MED-003","Amoxicilina","500 mg","Caja x 100 cápsulas","Genérico"]},{"id":"EJ-MED-004","name":"Omeprazol cápsula","family":"Medicamentos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-MED-004","Omeprazol","20 mg","Caja x 100 cápsulas","Genérico"]},{"id":"EJ-MED-005","name":"Ceftriaxona inyectable","family":"Medicamentos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-MED-005","Ceftriaxona","1 g","Vial","Genérico"]},{"id":"EJ-MED-006","name":"Cloruro de sodio solución","family":"Medicamentos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-MED-006","Cloruro de sodio","0,9 %","Bolsa x 1 L","Genérico"]},{"id":"EJ-VAC-001","name":"Vacuna contra la influenza","family":"Vacunas y cadena de frío","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-VAC-001","Antígenos de influenza","0,5 mL","Jeringa prellenada",""]},{"id":"EJ-INS-001","name":"Guantes de nitrilo","family":"Insumos y material quirúrgico","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-INS-001","","Talla M","Caja x 100 unidades",""]},{"id":"EJ-INS-002","name":"Jeringa descartable","family":"Insumos y material quirúrgico","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-INS-002","","10 mL","Caja x 100 unidades",""]},{"id":"EJ-INS-003","name":"Placa de osteosíntesis para húmero","family":"Insumos y material quirúrgico","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-INS-003","","","Unidad",""]},{"id":"EJ-EQU-001","name":"Bomba de infusión de jeringa","family":"Equipos médicos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-EQU-001","","Un canal","Unidad",""]},{"id":"EJ-EQU-002","name":"Monitor multiparámetro","family":"Equipos médicos","spec":["Código","Principio activo","Concentración o medida","Presentación","Genérico o marca"],"fill":["EJ-EQU-002","","","Unidad",""]}]</script>
+<script src="contacto-config.js"></script>
+<script src="locale.js"></script>
+<script src="assets/sitio.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+codigo,categoria,producto,principio_activo,concentracion_o_medida,presentacion,tipo,ejemplo
+EJ-MED-001,medicamentos,Paracetamol tableta,Paracetamol,500 mg,Caja x 100 tabletas,Genérico,si
+EJ-MED-002,medicamentos,Ibuprofeno tableta,Ibuprofeno,400 mg,Caja x 100 tabletas,Genérico,si
+EJ-MED-003,medicamentos,Amoxicilina cápsula,Amoxicilina,500 mg,Caja x 100 cápsulas,Genérico,si
+EJ-MED-004,medicamentos,Omeprazol cápsula,Omeprazol,20 mg,Caja x 100 cápsulas,Genérico,si
+EJ-MED-005,medicamentos,Ceftriaxona inyectable,Ceftriaxona,1 g,Vial,Genérico,si
+EJ-MED-006,medicamentos,Cloruro de sodio solución,Cloruro de sodio,"0,9 %",Bolsa x 1 L,Genérico,si
+EJ-VAC-001,vacunas,Vacuna contra la influenza,Antígenos de influenza,"0,5 mL",Jeringa prellenada,,si
+EJ-INS-001,insumos,Guantes de nitrilo,,Talla M,Caja x 100 unidades,,si
+EJ-INS-002,insumos,Jeringa descartable,,10 mL,Caja x 100 unidades,,si
+EJ-INS-003,insumos,Placa de osteosíntesis para húmero,,,Unidad,,si
+EJ-EQU-001,equipos,Bomba de infusión de jeringa,,Un canal,Unidad,,si
+EJ-EQU-002,equipos,Monitor multiparámetro,,,Unidad,,si

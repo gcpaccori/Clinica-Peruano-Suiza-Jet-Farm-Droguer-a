@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-tema="turquesa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Offer sheet for medical equipment manufacturers and distributors.">
+<title>Suppliers | Jet Farm</title>
+<link rel="alternate" hreflang="es" href="proveedores.html">
+<link rel="alternate" hreflang="en" href="proveedores-en.html">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/dm-sans.woff2" crossorigin>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="assets/sitio.css">
+</head>
+<body data-page="proveedores">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap head">
+<a class="brand" href="en.html">Jet Farm</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main navigation">
+<a href="catalogo-en.html">Catalogue</a>
+<a href="proveedores-en.html" aria-current="page">Suppliers</a>
+<a href="calidad-en.html">Health compliance</a>
+<a href="en.html#empresa">Company</a>
+</nav>
+<details id="language-menu" class="language-menu">
+<summary aria-label="Language: English"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>EN</span><svg class="i small" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="language-options">
+<a href="proveedores.html" data-language="es" lang="es" hreflang="es">Español</a>
+<a href="proveedores-en.html" data-language="en" lang="en" hreflang="en" aria-current="true">English</a>
+</div>
+</details>
+<a class="cart" href="requerimiento-en.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v17h12V4h-3M9 3h6v4H9zM9 12h6M9 16h4"/></svg>My request <span class="count" data-count aria-live="polite">0</span></a>
+</div>
+</header>
+<main id="main">
+
+<section class="page-title wrap"><h1>Offer your products</h1><p>For manufacturers and distributors. Complete the sheet and tick the documents you already have. Presenting an offer does not imply health approval or a purchase order.</p></section>
+<section class="wrap desk">
+<form id="offer" class="desk-form" novalidate>
+<h2>Supplier</h2>
+<div class="fields">
+<label class="f"><span>Company</span><input id="company" name="company" maxlength="120" autocomplete="organization"></label>
+<label class="f"><span>Company country</span><input id="country" name="country" maxlength="60" autocomplete="country-name"></label>
+<label class="f"><span>Sales contact</span><input id="contact" name="contact" maxlength="100"><small>Corporate email or phone</small></label>
+<label class="f"><span>Supplier type</span><select id="role" name="role"><option>Manufacturer</option><option>Distributor</option></select></label>
+</div>
+<h2>Product</h2>
+<div class="fields">
+<label class="f"><span>Category</span><select id="family" name="family"><option value="equipos">Medical equipment</option><option value="medicamentos">Medicines</option><option value="vacunas">Vaccines and cold chain</option><option value="insumos">Supplies and surgical material</option></select></label>
+<label class="f"><span>Product</span><input id="product" name="product" maxlength="100"></label>
+<label class="f"><span>Request code</span><input id="code" name="code" maxlength="40"><small>If you are answering a coded product</small></label>
+<label class="f"><span>Brand and model</span><input id="model" name="model" maxlength="100"></label>
+<label class="f"><span>Country of manufacture</span><input id="origin" name="origin" maxlength="60"></label>
+<label class="f"><span>Minimum quantity</span><input id="qty" name="qty" type="number" min="1" max="100000" value="1"></label>
+<label class="f"><span>Unit price</span><input id="price" name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label class="f"><span>Currency</span><select id="currency" name="currency"><option>USD</option><option>PEN</option><option>EUR</option><option>CNY</option></select></label>
+<label class="f"><span>Offer valid until</span><input id="valid" name="valid" type="date"></label>
+<label class="f"><span>Incoterm</span><select id="term" name="term"><option>To be defined</option><option>EXW</option><option>FCA</option><option>FOB</option><option>CFR</option><option>CIF</option><option>CIP</option><option>DAP</option><option>DDP</option></select></label>
+<label class="f"><span>Lead time</span><input id="lead" name="lead" maxlength="60"></label>
+<label class="f"><span>Warranty</span><input id="warranty" name="warranty" maxlength="60"></label>
+</div>
+<fieldset class="checks"><legend>Available documents</legend>
+<p>The list changes by category. DIGEMID determines which are required for each product.</p><div id="docs"></div></fieldset>
+</form>
+<div class="desk-doc"><article class="paper" id="paper" aria-label="Document preview"></article><div class="doc-actions"><button type="button" class="btn" data-print>Print or save as PDF</button><button type="button" class="btn ghost" data-copy>Copy text</button><span data-send></span></div><p class="status" id="status" role="status"></p></div>
+</section>
+<section class="wrap measure"><h2>How we compare offers</h2><ul>
+<li><h3>Quality</h3><p>Of the product and the documents behind it.</p></li>
+<li><h3>Punctuality</h3><p>Delivery on the date agreed in the order.</p></li>
+<li><h3>Price</h3><p>Compared with other offers for the same pack size.</p></li>
+</ul></section>
+</main>
+<footer>
+<div class="wrap foot">
+<div class="foot-id">
+<strong>Jet Farm</strong>
+<p>JETFAR E.I.R.L.<br>RUC 20616905245<br><span data-config="domicilio"></span></p>
+</div>
+<nav aria-label="Site">
+<a href="catalogo-en.html">Catalogue</a>
+<a href="requerimiento-en.html">My request</a>
+<a href="proveedores-en.html">Suppliers</a>
+<a href="calidad-en.html">Health compliance</a>
+</nav>
+<nav aria-label="Legal">
+<a href="legal-en.html#privacidad">Privacy</a>
+<a href="legal-en.html#terminos">Terms of use</a>
+<a href="legal-en.html#creditos">Credits</a>
+<button type="button" id="cookie-settings">Cookie settings</button>
+</nav>
+<a class="book" href="libro-reclamaciones-en.html"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 8C18 3 10 3 4 5v28c6-2 14-2 20 3 6-5 14-5 20-3V5c-6-2-14-2-20 3zM24 8v28"/></svg><span>Complaints Book</span></a>
+</div>
+<div class="wrap base">© 2026 JETFAR E.I.R.L.</div>
+</footer>
+<aside id="cookie-banner" class="cookie-banner" aria-label="Cookies" hidden>
+<div class="wrap">
+<p>We use one necessary cookie to remember this choice. We do not currently set optional cookies. <a href="legal-en.html#cookies">Cookie policy</a></p>
+<div class="cookie-actions"><button id="cookie-reject" type="button">Reject optional</button><button id="cookie-accept" type="button">Accept</button></div>
+</div>
+</aside>
+<script type="application/json" id="catalog">[{"id":"ecografo","name":"Ultrasound system","family":"Medical equipment, Imaging","spec":["Clinical use","Transducers","Portable or cart-based"]},{"id":"rayosx","name":"X-ray system","family":"Medical equipment, Imaging","spec":["Fixed or mobile","Power (kW)","Digital detector or CR"]},{"id":"arco","name":"C-arm","family":"Medical equipment, Imaging","spec":["Type of surgery","Detector size","Compatible table"]},{"id":"monitor","name":"Multiparameter monitor","family":"Medical equipment, Critical care","spec":["Parameters","Patient type","Mounting"]},{"id":"ventilador","name":"Mechanical ventilator","family":"Medical equipment, Critical care","spec":["Patient type","Ventilation modes","Gas supply"]},{"id":"jeringa","name":"Syringe infusion pump","family":"Medical equipment, Critical care","spec":["Number of channels","Compatible syringes","Battery life"]},{"id":"lampara","name":"Surgical light","family":"Medical equipment, Operating theatre","spec":["Mounting type","One or two heads","Ceiling height"]},{"id":"mesa","name":"Operating table","family":"Medical equipment, Operating theatre","spec":["Specialty","Mechanical or electric","Maximum load"]},{"id":"anestesia","name":"Anaesthesia machine","family":"Medical equipment, Operating theatre","spec":["Anaesthetic agents","Patient type","Monitoring included"]},{"id":"analizador","name":"Chemistry analyser","family":"Medical equipment, Laboratory","spec":["Tests per hour","Required tests","Open or closed reagents"]},{"id":"centrifuga","name":"Centrifuge","family":"Medical equipment, Laboratory","spec":["Number and type of tubes","Maximum speed","Refrigeration"]},{"id":"microscopio","name":"Microscope","family":"Medical equipment, Laboratory","spec":["Application","Objectives","Digital camera"]},{"id":"cama","name":"Hospital bed","family":"Medical equipment, Wards","spec":["Area of use","Manual or electric","Mattress and side rails"]},{"id":"coche","name":"Crash cart","family":"Medical equipment, Wards","spec":["Number of drawers","Defibrillator included","Accessories"]},{"id":"autoclave","name":"Steriliser","family":"Medical equipment, Wards","spec":["Capacity (litres)","Cycle class","Power supply"]},{"id":"orales","name":"Oral medicines","family":"Medicines","spec":["Active ingredient (INN)","Strength and dosage form","Generic or brand"]},{"id":"inyectables","name":"Injectable medicines","family":"Medicines","spec":["Active ingredient (INN)","Strength and volume","Generic or brand"]},{"id":"sueros","name":"IV fluids and solutions","family":"Medicines","spec":["Type of solution","Volume","Bag or bottle"]},{"id":"vacunas","name":"Vaccines","family":"Vaccines and cold chain","spec":["Vaccine required","Doses per vial","Minimum shelf life"]},{"id":"frio","name":"Vaccine refrigerator","family":"Vaccines and cold chain","spec":["Temperature range","Usable volume","Temperature logging"]},{"id":"termo","name":"Transport cold box","family":"Vaccines and cold chain","spec":["Capacity","Hours of autonomy","Temperature monitoring"]},{"id":"descartables","name":"Disposables","family":"Supplies and surgical material","spec":["Type of supply","Sizes","Sterile or non-sterile"]},{"id":"osteosintesis","name":"Osteosynthesis material","family":"Supplies and surgical material","spec":["Anatomical area","Plate and screw sizes","Titanium or steel"]},{"id":"instrumental","name":"Surgical instruments","family":"Supplies and surgical material","spec":["Specialty","Pieces in the set","Reusable or disposable"]},{"id":"limpieza","name":"Cleaning and disinfection","family":"Supplies and surgical material","spec":["Area of use","Active ingredient","Pack size"]},{"id":"EJ-MED-001","name":"Paracetamol tableta","family":"Medicines","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-MED-001","Paracetamol","500 mg","Caja x 100 tabletas","Genérico"]},{"id":"EJ-MED-002","name":"Ibuprofeno tableta","family":"Medicines","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-MED-002","Ibuprofeno","400 mg","Caja x 100 tabletas","Genérico"]},{"id":"EJ-MED-003","name":"Amoxicilina cápsula","family":"Medicines","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-MED-003","Amoxicilina","500 mg","Caja x 100 cápsulas","Genérico"]},{"id":"EJ-MED-004","name":"Omeprazol cápsula","family":"Medicines","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-MED-004","Omeprazol","20 mg","Caja x 100 cápsulas","Genérico"]},{"id":"EJ-MED-005","name":"Ceftriaxona inyectable","family":"Medicines","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-MED-005","Ceftriaxona","1 g","Vial","Genérico"]},{"id":"EJ-MED-006","name":"Cloruro de sodio solución","family":"Medicines","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-MED-006","Cloruro de sodio","0,9 %","Bolsa x 1 L","Genérico"]},{"id":"EJ-VAC-001","name":"Vacuna contra la influenza","family":"Vaccines and cold chain","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-VAC-001","Antígenos de influenza","0,5 mL","Jeringa prellenada",""]},{"id":"EJ-INS-001","name":"Guantes de nitrilo","family":"Supplies and surgical material","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-INS-001","","Talla M","Caja x 100 unidades",""]},{"id":"EJ-INS-002","name":"Jeringa descartable","family":"Supplies and surgical material","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-INS-002","","10 mL","Caja x 100 unidades",""]},{"id":"EJ-INS-003","name":"Placa de osteosíntesis para húmero","family":"Supplies and surgical material","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-INS-003","","","Unidad",""]},{"id":"EJ-EQU-001","name":"Bomba de infusión de jeringa","family":"Medical equipment","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-EQU-001","","Un canal","Unidad",""]},{"id":"EJ-EQU-002","name":"Monitor multiparámetro","family":"Medical equipment","spec":["Code","Active ingredient","Strength or size","Pack","Generic or brand"],"fill":["EJ-EQU-002","","","Unidad",""]}]</script>
+<script src="contacto-config.js"></script>
+<script src="locale.js"></script>
+<script src="assets/sitio.js"></script>
+</body>
+</html>
