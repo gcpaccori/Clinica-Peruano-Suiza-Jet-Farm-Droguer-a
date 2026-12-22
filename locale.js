@@ -12,7 +12,8 @@ const language=document.getElementById("language-menu");
 for(const a of language.querySelectorAll("[data-language]"))a.addEventListener("click",e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
  const v=a.dataset.language;write("localStorage","cps_language_preference",v);language.open=false;
- if(v!==lang)location.assign(target(v));
+ // El parámetro conserva la elección aunque el navegador bloquee el almacenamiento.
+ if(v!==lang)location.assign(target(v).replace(/(#|$)/,"?lang="+v+"$1"));
 });
 document.addEventListener("click",e=>{if(!language.contains(e.target))language.open=false;});
 language.addEventListener("keydown",e=>{if(e.key==="Escape"){language.open=false;language.querySelector("summary").focus();}});

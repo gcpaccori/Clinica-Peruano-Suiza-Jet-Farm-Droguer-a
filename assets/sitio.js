@@ -131,8 +131,8 @@
     $('[data-csv]').addEventListener('click', () => {
       if (!check()) return;
       const cell = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-      const rows = [[t('Producto', 'Product'), t('Cantidad', 'Quantity'), t('Unidad', 'Unit'), t('Especificaciones', 'Specifications'), t('Establecimiento', 'Facility'), t('Ciudad de entrega', 'Delivery city')],
-        ...items.map(i => [nameOf(i), i.qty, unitOf(i), specOf(i).map((s, x) => s + ': ' + ((i.spec[x] || '').trim() || blank)).join(' | '), val('org'), val('city')])];
+      const rows = [[t('Producto', 'Product'), t('Cantidad', 'Quantity'), t('Unidad', 'Unit'), t('Especificaciones', 'Specifications'), ...org().map(o => o[0]), t('Observaciones', 'Notes')],
+        ...items.map(i => [nameOf(i), i.qty, unitOf(i), specOf(i).map((s, x) => s + ': ' + ((i.spec[x] || '').trim() || blank)).join(' | '), ...org().map(o => o[1] || blank), val('notes')])];
       const url = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
       el('a', { href: url, download: t('requerimiento-jetfar.csv', 'jetfar-request.csv') }).click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
